@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: registration
+          create-args: >-
+            python=3.11
+            vt
+            pytest
+          condarc: |
+            channels:
+              - morpheme
+              - conda-forge
+
+      - name: Install registration-tools
+        run: python -m pip install .
+
+      - name: Check that vt is available
+        run: which blockmatching applyTrsf changeMultipleTrsfs
+
+      - name: Run tests
+        # Run from outside the source tree so the installed package is tested
+        working-directory: ${{ runner.temp }}
+        run: |
+          TESTS=$(python -c "import os, registrationtools; print(os.path.join(os.path.dirname(registrationtools.__file__), '_tests'))")
+          python -m pytest -v "$TESTS"
