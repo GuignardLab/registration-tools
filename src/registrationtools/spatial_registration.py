@@ -35,6 +35,27 @@ class trsf_parameters(object):
         ):
             print("The output pattern cannot be an empty string")
             correct = False
+        if (
+            self.compute_trsf
+            and not self.test_init
+            and len(self.trsf_types) == 0
+        ):
+            print(
+                '"trsf_types" is required (for example ["rigid", "affine"]) '
+                'to compute transformations when "test_init" is 0'
+            )
+            correct = False
+        names = [getattr(self, "ref_im", "")] + list(
+            getattr(self, "flo_ims", [])
+        )
+        if any(
+            isinstance(n, str) and n.lower().endswith(".klb") for n in names
+        ):
+            print(
+                "KLB files are no longer supported, "
+                "please convert your data to TIFF"
+            )
+            correct = False
         return correct
 
     def __str__(self) -> str:
@@ -907,6 +928,13 @@ class SpatialRegistration:
         Args:
             p (trsf_parameters): Parameter object
         """
+        # The BigDataViewer export relied on the KLB image loader, which is
+        # no longer supported. It is kept here until it is updated or removed
+        print(
+            "BigDataViewer export is not available: it requires KLB images, "
+            "which are no longer supported"
+        )
+        return
         SpimData = ET.Element("SpimData")
         SpimData.set("version", "0.2")
 

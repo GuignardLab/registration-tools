@@ -25,7 +25,9 @@ For here onward we assume that you are running the commands from the `registrati
 
 Then, to install the whole thing, it is necessary to first install blockmatching. To do so you can run the following command:
     
-    conda install vt -c morpheme
+    conda install vt -c morpheme -c conda-forge
+
+The `conda-forge` channel provides the libraries `vt` depends on (including `pthreadVSE2.dll` on Windows).
 
 Then, you can install the 3D-registration library either directly via pip:
 
@@ -38,9 +40,9 @@ Or, if you want the latest version, by specifying the git repository:
 ### Troubleshooting
 - Windows:
 
-    If you are trying to run the script on Windows you might need to install `pthreadvse2.dll`. 
+    If `applyTrsf` or `blockmatching` fails because `pthreadVSE2.dll` cannot be found, make sure `vt` was installed with the `conda-forge` channel (`conda install vt -c morpheme -c conda-forge`). If the error persists, install the DLL from conda-forge:
 
-    It can be found there: https://www.pconlife.com/viewfileinfo/pthreadvse2-dll/ . Make sure to download the version that matches your operating system (32 or 64 bits, most likely 64).
+        conda install -c conda-forge pthreads-win32
 
 ## Usage
 

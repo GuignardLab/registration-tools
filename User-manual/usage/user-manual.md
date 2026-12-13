@@ -238,7 +238,6 @@ Some Python libraries are also required:
 
     2.  pylibtiff (<https://github.com/pearu/pylibtiff>)
 
-4.  pyklb (<https://github.com/bhoeckendorf/pyklb>)
 
 5.  statsmodels (<https://www.statsmodels.org>)
 
