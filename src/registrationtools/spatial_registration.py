@@ -48,7 +48,6 @@ class trsf_parameters(object):
         names = [getattr(self, "ref_im", "")] + list(
             getattr(self, "flo_ims", [])
         )
-        names += [getattr(self, "out_pattern", "")]
         if any(
             isinstance(n, str) and n.lower().endswith(".klb") for n in names
         ):
