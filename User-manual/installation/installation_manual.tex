@@ -42,16 +42,9 @@ Number 2) is to run the notebooks in Python, if you need to run on multiple imag
 \begin{verbatim}
 (base) C:/Users/username> conda create -n registration python=3.10
 (base) C:/Users/username> conda activate registration
-(registration) C:/Users/username> conda install -c trcabel -c morpheme vt
+(registration) C:/Users/username> conda install vt -c morpheme -c conda-forge
 \end{verbatim}
 
-If you are on Windows, you still need too follow this procedure (Mac ?):
-\begin{sloppypar}
-\item[-]Open this link : \url{https://www.pconlife.com/download/otherfile/185413/9ec519368844bffd89ed4ff61342b98d/}
-\end{sloppypar}
-\begin{sloppypar}
-Complete the captcha, download pthreadvse2.dll using the green button, and put the resulting file in the folder (with your actual username) : C:/Users/username/Anaconda3/envs/registration/Library/bin \\
-\end{sloppypar}
 \item[-]Write applyTrsf in your terminal. If you get :
 Usage: applyTrsf [[-floating|-flo] image-in] [[-result|-res] image-out]
  [-transformation |-trsf %s|identity|fovcenter]
@@ -107,7 +100,7 @@ and then drop the json file with the registration parameters you want. Parameter
 \item[-]When you use conda, if it shows "Conda SSL Error : OpenSSL appears to be unavailable on this matching" : Go to \path{C:/Users/username/Anaconda3/Library/bin},
 copy the files \path{libcrypto-1_1-x64} and \path{libssl-1_1-x64} and paste them into \path{C:/Users/username/Anaconda3/DLLs}
 % (https://github.com/conda/conda/issues/11795)
-\item[-]When you write “conda install vt -c morpheme -c trcabel”, if you have error messages on compatibilities, then you have to deactivate your environnement and delete it in the following way :
+\item[-]When you write “conda install vt -c morpheme -c conda-forge”, if you have error messages on compatibilities, then you have to deactivate your environnement and delete it in the following way :
 \begin{verbatim}
 (registration) C:/Users/username> conda deactivate
 (base) C:/Users/username>conda env remove -n registration-env
@@ -117,7 +110,10 @@ Then write :
 (base) C:/Users/username>conda config --add channels conda-forge
  \end{verbatim}
 And start the installation again, from conda create.
-\item[-]When running ApplyTrsf, if you get an error like “applyTrsf.exe - System Error. Executing the code is impossible because pthreadVSE2.dll cannot be found.”, it could mean you dropped the pthreadvse2.dll file in the wrong folder.
+\item[-]When running ApplyTrsf, if you get an error like “applyTrsf.exe - System Error. Executing the code is impossible because pthreadVSE2.dll cannot be found.”, make sure vt was installed with the conda-forge channel (see above). If the error persists, install the DLL from conda-forge:
+\begin{verbatim}
+(registration) C:/Users/username> conda install -c conda-forge pthreads-win32
+\end{verbatim}
 \end{itemize}
 
 \section{Using the registration tools}
@@ -147,7 +143,6 @@ For more info about the parameters, check the \href{https:/github.com/GuignardLa
 \paragraph{}Troubleshooting
 \begin{itemize}
 \item[-]If some basic modules cannot be imported when you execute a code in VS Code, check in the bottom of the VS Code window that the interpreter is in the right environment : it should be written “3.10.8 (‘registration-env’:conda) “. If it is not, click on the button next to Python and select the right environment. 
-\item[-]The warning “pyklb library not found” or “KLB library is not installed” does not prevent the code from running normally. 
 \item[-]When running the code, if you get an error like “applyTrsf.exe - System Error. Executing the code is impossible because pthreadVSE2.dll cannot be found.”, it could mean that you did not provide the right path\_to\_bin. Careful to put your username right and a forward slash at the end.
 \end{itemize}
 \subsection{If you are using the command line}

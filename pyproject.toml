@@ -5,6 +5,13 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+registrationtools = [
+    "data/images/*.tiff",
+    "data/JSON_time/*.json",
+    "data/JSON_spatial/*.json",
+]
+
 [project]
 authors = [
     { name = "Léo Guignard", email = "leo.guignard@univ-amu.fr"},
